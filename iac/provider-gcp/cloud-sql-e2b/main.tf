@@ -62,6 +62,10 @@ resource "google_sql_database_instance" "e2b" {
     availability_type = "ZONAL"
     edition           = "ENTERPRISE"
 
+    # deletion_protection above only blocks terraform destroy; this blocks
+    # deletes through the console, gcloud and the API.
+    deletion_protection_enabled = true
+
     disk_size       = 20
     disk_type       = "PD_SSD"
     disk_autoresize = true
